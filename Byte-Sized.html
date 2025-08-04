@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Byte-Sized Learning: Master Skills in 10 Minutes • Word Shortcuts Deep-Dive</title>
+<meta name="description" content="Master Microsoft Word in 10-minute chunks with every shortcut explained in depth. Interactive, mobile-first, no dots, pure HTML/CSS/JS.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:title" content="Byte-Sized Learning: Word Shortcuts Deep-Dive">
+<meta property="og:description" content="Learn all Microsoft Word shortcuts in snackable 10-minute lessons.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yourdomain/Byte-Sized.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='90' font-size='90'>⚡</text></svg>">
+<style>
+:root{
+--bg:#ffffff;
+--fg:#0d1117;
+--accent:#0969da;
+--card:#f6f8fa;
+--radius:12px;
+--font:"Segoe UI",system-ui,sans-serif;
+--mono:"Cascadia Code",Consolas,monospace;
+}
+[data-theme="dark"]{
+--bg:#0d1117;
+--fg:#f0f6fc;
+--card:#161b22;
+--accent:#58a6ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:var(--font);
+background:var(--bg);
+color:var(--fg);
+line-height:1.55;
+scroll-behavior:smooth;
+}
+header{
+background:linear-gradient(135deg,#0d1117,#161b22);
+color:#fff;
+padding:4rem 1rem 2.5rem;
+text-align:center;
+}
+header img{
+width:100%;
+max-height:220px;
+object-fit:cover;
+border-radius:var(--radius);
+margin-top:1rem;
+}
+h1{font-size:clamp(1.8rem,3vw+1rem,2.8rem)}
+p.lead{opacity:.85;margin-top:0.5rem;font-size:1.1rem}
+main{max-width:900px;margin:0 auto;padding:2rem 1rem}
+section{margin-bottom:3rem}
+h2{margin-bottom:1rem;font-size:1.5rem}
+details{background:var(--card);border-radius:var(--radius);padding:1rem;margin-bottom:1rem}
+summary{cursor:pointer;font-weight:600}
+kbd{
+background:#d0d7de;
+color:#24292f;
+padding:2px 6px;
+border-radius:4px;
+font-family:var(--mono);
+font-size:.85em;
+}
+[data-theme="dark"] kbd{background:#30363d;color:#f0f6fc}
+#searchBox{
+width:100%;
+padding:0.75rem;
+border:1px solid var(--accent);
+border-radius:var(--radius);
+margin-bottom:1.25rem;
+font-size:1rem;
+background:var(--bg);
+color:var(--fg);
+}
+#shortcutsGrid{display:grid;gap:1rem}
+.shortcut-card{
+padding:1rem 1.25rem;
+background:var(--card);
+border-radius:var(--radius);
+position:relative;
+}
+.shortcut-card.hidden{display:none}
+.tip{
+cursor:help;
+border-bottom:1px dotted var(--accent);
+}
+.tip::after{
+content:attr(data-tip);
+position:absolute;
+bottom:110%;
+left:50%;
+transform:translateX(-50%);
+background:#161b22;
+color:#fff;
+padding:0.5rem 0.75rem;
+border-radius:var(--radius);
+font-size:.85rem;
+white-space:nowrap;
+opacity:0;
+pointer-events:none;
+transition:opacity .2s;
+}
+.tip:hover::after{opacity:1}
+footer{
+text-align:center;
+padding:2rem 1rem;
+font-size:.9rem;
+opacity:.7;
+}
+.toggle{
+position:fixed;
+top:1rem;
+right:1rem;
+background:var(--accent);
+color:#fff;
+border:none;
+border-radius:var(--radius);
+padding:0.5rem 0.75rem;
+cursor:pointer;
+font-size:1.2rem;
+z-index:999;
+}
+@media(max-width:600px){
+header{padding:3rem 1rem 2rem}
+}
+</style>
+</head>
+<body>
+
+<button class="toggle" aria-label="Toggle theme" id="themeToggle">🌗</button>
+
+<header>
+<h1>Byte-Sized Learning</h1>
+<p class="lead">Master Microsoft Word skills in 10-minute chunks</p>
+<img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80" alt="Minimal desk with laptop and notebook">
+</header>
+
+<main>
+
+<section>
+<p>This page is designed for <strong>micro-learning</strong>: open any collapsible section, spend 10 focused minutes, and walk away with a new super-power in Word.  
+All keyboard shortcuts are grouped by <em>action</em>, include <em>macOS equivalents</em>, and come with <em>deep explanations</em> so you know <strong>why</strong> and <strong>when</strong> to use them.</p>
+</section>
+
+<!-- SEARCH BAR -->
+<input type="search" id="searchBox" placeholder="Type to filter shortcuts…" autocomplete="off">
+
+<!-- SHORTCUTS -->
+<div id="shortcutsGrid">
+<!-- 1 FILE & DOCUMENT -->
+<details open>
+<summary>File &amp; Document Level</summary>
+<div class="shortcut-card">
+<strong>New blank doc</strong><br>
+<kbd>Ctrl</kbd> + <kbd>N</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>N</kbd><br>
+<span class="tip" data-tip="Creates a new blank document based on Normal.dotm">💡</span>
+Deep dive: Instead of clicking File → New, firing this combo keeps your hands on the keyboard and saves ~3 seconds per document—hundreds per week.
+</div>
+<div class="shortcut-card">
+<strong>Save</strong><br>
+<kbd>Ctrl</kbd> + <kbd>S</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>S</kbd><br>
+<span class="tip" data-tip="Saves incremental changes to the current file">💡</span>
+Deep dive: Word auto-saves every 10 minutes by default; this shortcut fires a manual save, updating the timestamp and reducing data-loss risk to near-zero.
+</div>
+<div class="shortcut-card">
+<strong>Save As</strong><br>
+<kbd>F12</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd><br>
+<span class="tip" data-tip="Opens dialog to save with new name or format">💡</span>
+Deep dive: Use when converting from docx to pdf, dotx templates, or older doc, maintaining original untouched.
+</div>
+<div class="shortcut-card">
+<strong>Open</strong><br>
+<kbd>Ctrl</kbd> + <kbd>O</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>O</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Print</strong><br>
+<kbd>Ctrl</kbd> + <kbd>P</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>P</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Close document</strong><br>
+<kbd>Ctrl</kbd> + <kbd>W</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>W</kbd>
+</div>
+</details>
+
+<!-- 2 NAVIGATION -->
+<details>
+<summary>Navigation &amp; Zoom</summary>
+<div class="shortcut-card">
+<strong>Go to page</strong><br>
+<kbd>Ctrl</kbd> + <kbd>G</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Opt</kbd> + <kbd>G</kbd><br>
+Deep dive: Enter a page number, bookmark, line, footnote—Word jumps instantly. Combine with <kbd>+</kbd> or <kbd>-</kbd> to move forward/backward.
+</div>
+<div class="shortcut-card">
+<strong>Find</strong><br>
+<kbd>Ctrl</kbd> + <kbd>F</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>F</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Find &amp; Replace</strong><br>
+<kbd>Ctrl</kbd> + <kbd>H</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>H</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Zoom in/out</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Mouse Wheel</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>+/-</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Split window</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Opt</kbd> + <kbd>Ctrl</kbd> + <kbd>S</kbd>
+</div>
+</details>
+
+<!-- 3 FORMATTING -->
+<details>
+<summary>Formatting Text &amp; Paragraphs</summary>
+<div class="shortcut-card">
+<strong>Bold</strong><br>
+<kbd>Ctrl</kbd> + <kbd>B</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>B</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Italic</strong><br>
+<kbd>Ctrl</kbd> + <kbd>I</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>I</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Underline</strong><br>
+<kbd>Ctrl</kbd> + <kbd>U</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>U</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Strikethrough</strong><br>
+<kbd>Ctrl</kbd> + <kbd>D</kbd> → <kbd>Alt</kbd> + <kbd>K</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Subscript</strong><br>
+<kbd>Ctrl</kbd> + <kbd>=</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>=</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Superscript</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>=</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>=</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Align Left</strong><br>
+<kbd>Ctrl</kbd> + <kbd>L</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>L</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Center</strong><br>
+<kbd>Ctrl</kbd> + <kbd>E</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>E</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Align Right</strong><br>
+<kbd>Ctrl</kbd> + <kbd>R</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>R</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Justify</strong><br>
+<kbd>Ctrl</kbd> + <kbd>J</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>J</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Increase font size</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>></kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>></kbd>
+</div>
+<div class="shortcut-card">
+<strong>Decrease font size</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>&lt;</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>&lt;</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Clear formatting</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Space</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Space</kbd>
+</div>
+</details>
+
+<!-- 4 SELECT -->
+<details>
+<summary>Selecting Text</summary>
+<div class="shortcut-card">
+<strong>Select all</strong><br>
+<kbd>Ctrl</kbd> + <kbd>A</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>A</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Select word</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>←/→</kbd>  &nbsp;|&nbsp; <kbd>Opt</kbd> + <kbd>Shift</kbd> + <kbd>←/→</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Select line</strong><br>
+<kbd>Home</kbd> then <kbd>Shift</kbd> + <kbd>End</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>←/→</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Select paragraph</strong><br>
+Triple-click  &nbsp;|&nbsp; Triple-click
+</div>
+</details>
+
+<!-- 5 EDIT -->
+<details>
+<summary>Editing &amp; Clipboard</summary>
+<div class="shortcut-card">
+<strong>Cut</strong><br>
+<kbd>Ctrl</kbd> + <kbd>X</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>X</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Copy</strong><br>
+<kbd>Ctrl</kbd> + <kbd>C</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>C</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Paste</strong><br>
+<kbd>Ctrl</kbd> + <kbd>V</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>V</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Paste special</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>V</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Opt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd><br>
+Deep dive: Opens dialog to choose “Unformatted Text”, “Picture”, “HTML”, etc—crucial when copying from web sources to strip hidden styles.
+</div>
+<div class="shortcut-card">
+<strong>Undo</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Z</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Z</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Redo</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Y</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Y</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Repeat last action</strong><br>
+<kbd>F4</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Y</kbd>
+</div>
+</details>
+
+<!-- 6 INSERT -->
+<details>
+<summary>Insert Objects</summary>
+<div class="shortcut-card">
+<strong>Insert hyperlink</strong><br>
+<kbd>Ctrl</kbd> + <kbd>K</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>K</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Insert date field</strong><br>
+<kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Insert page break</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Enter</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Enter</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Insert line break</strong><br>
+<kbd>Shift</kbd> + <kbd>Enter</kbd>  &nbsp;|&nbsp; <kbd>Shift</kbd> + <kbd>Enter</kbd>
+</div>
+</details>
+
+<!-- 7 REVIEW -->
+<details>
+<summary>Review &amp; Proofing</summary>
+<div class="shortcut-card">
+<strong>Spelling &amp; grammar</strong><br>
+<kbd>F7</kbd>  &nbsp;|&nbsp; <kbd>F7</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Thesaurus</strong><br>
+<kbd>Shift</kbd> + <kbd>F7</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>F7</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Track changes toggle</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Accept change</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>+</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>+</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Reject change</strong><br>
+<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>-</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>-</kbd>
+</div>
+</details>
+
+<!-- 8 TABLES -->
+<details>
+<summary>Tables</summary>
+<div class="shortcut-card">
+<strong>Insert table</strong><br>
+<kbd>Alt</kbd> + <kbd>N</kbd> → <kbd>T</kbd> → <kbd>I</kbd>  &nbsp;|&nbsp; <kbd>Cmd</kbd> + <kbd>Opt</kbd> + <kbd>T</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Next cell</strong><br>
+<kbd>Tab</kbd>
+</div>
+<div class="shortcut-card">
+<strong>Prev cell</strong><br>
+<kbd>Shift</kbd> + <kbd>Tab</kbd>
+</div>
+<div class="shortcut-card">
+<strong>New row below</strong><br>
+<kbd>Tab</kbd> at last cell
+</div>
+<div class="shortcut-card">
+<strong>AutoFit contents</strong><br>
+<kbd>Alt</kbd> → <kbd>JL</kbd> → <kbd>F</kbd> → <kbd>C</kbd>
+</div>
+</details>
+
+<!-- 9 MACROS -->
+<details>
+<summary>Macros &amp; Developer Tools</summary>
+<div class="shortcut-card">
+<strong>Macros dialog</strong><br>
+<kbd>Alt</kbd> + <kbd>F8</kbd>  &nbsp;|&nbsp; <kbd>Opt</kbd> + <kbd>F8</kbd>
+</div>
+<div class="shortcut-card">
+<strong>VBA Editor</strong><br>
+<kbd>Alt</kbd> + <kbd>F11</kbd>  &nbsp;|&nbsp; <kbd>Opt</kbd> + <kbd>F11</kbd>
+</div>
+</details>
+
+</div><!-- /shortcutsGrid -->
+
+</main>
+
+<footer>
+Crafted with 💙 for Byte-Sized Learning • 2025
+</footer>
+
+<script>
+// Light / Dark toggle
+const toggle = document.getElementById('themeToggle');
+toggle.addEventListener('click',()=>{
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+});
+(function initTheme(){
+  const saved = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+})();
+
+// Search / Filter
+const searchBox = document.getElementById('searchBox');
+searchBox.addEventListener('input',(e)=>{
+  const term = e.target.value.toLowerCase();
+  document.querySelectorAll('.shortcut-card').forEach(card=>{
+    const text = card.textContent.toLowerCase();
+    card.classList.toggle('hidden', !text.includes(term));
+  });
+});
+</script>
+</body>
+</html>
